@@ -22,7 +22,7 @@ export function TcpConnectionsChart({
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={t`TCP Connections`}
+			title={t`TCP connections`}
 			description={t`TCP sockets on the host by state. Connections inside containers aren't included.`}
 		>
 			<LineChartDefault

@@ -75,7 +75,7 @@ export const systemdTableCols: ColumnDef<SystemdRecord>[] = [
 	},
 	{
 		id: "sub",
-		meta: { label: () => t`Sub State`, Icon: ActivityIcon },
+		meta: { label: () => t`Sub state`, Icon: ActivityIcon },
 		accessorFn: (record) => record.sub,
 		header: sortableHeader,
 		cell: ({ getValue }) => {
@@ -110,7 +110,7 @@ export const systemdTableCols: ColumnDef<SystemdRecord>[] = [
 	},
 	{
 		id: "cpuPeak",
-		meta: { label: () => t`CPU Peak`, Icon: CpuIcon },
+		meta: { label: () => t`CPU peak`, Icon: CpuIcon },
 		accessorFn: (record) => {
 			if (record.sub !== ServiceSubState.Running || record.name.endsWith(".timer")) {
 				return -1
@@ -146,7 +146,7 @@ export const systemdTableCols: ColumnDef<SystemdRecord>[] = [
 	},
 	{
 		id: "memPeak",
-		meta: { label: () => t`Memory Peak`, Icon: MemoryStickIcon },
+		meta: { label: () => t`Memory peak`, Icon: MemoryStickIcon },
 		accessorFn: (record) => record.memPeak,
 		invertSorting: true,
 		header: sortableHeader,

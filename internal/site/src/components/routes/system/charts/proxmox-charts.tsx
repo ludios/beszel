@@ -24,19 +24,19 @@ export function ProxmoxCharts({ systemData }: { systemData: SystemData }) {
 			<ContainerCpuChart
 				{...shared}
 				cpuConfig={pveChartConfigs.cpu}
-				title={t`Proxmox CPU Usage`}
+				title={t`Proxmox CPU usage`}
 				description={t`CPU utilization of VMs and LXC containers`}
 			/>
 			<ContainerMemoryChart
 				{...shared}
 				memoryConfig={pveChartConfigs.memory}
-				title={t`Proxmox Memory Usage`}
+				title={t`Proxmox memory usage`}
 				description={t`Memory usage of VMs and LXC containers`}
 			/>
 			<ContainerNetworkChart
 				{...shared}
 				networkConfig={pveChartConfigs.network}
-				title={t`Proxmox Network I/O`}
+				title={t`Proxmox network I/O`}
 				description={t`Network traffic of VMs and LXC containers`}
 			/>
 			{Object.keys(pveChartConfigs.diskio).length > 0 && (
@@ -44,7 +44,7 @@ export function ProxmoxCharts({ systemData }: { systemData: SystemData }) {
 					{...shared}
 					io="disk"
 					networkConfig={pveChartConfigs.diskio}
-					title={t`Proxmox Disk I/O`}
+					title={t`Proxmox disk I/O`}
 					description={t`Disk throughput of VMs and LXC containers`}
 				/>
 			)}

@@ -197,7 +197,7 @@ export function ContainerNetworkChart({
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={title ?? dockerOrPodman(t`Docker Network I/O`, isPodman)}
+			title={title ?? dockerOrPodman(t`Docker network I/O`, isPodman)}
 			description={description ?? t`Network traffic of containers`}
 			cornerEl={<ContainerFilterBar chartConfig={networkConfig} store={filterStore} />}
 		>

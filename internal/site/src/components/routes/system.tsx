@@ -163,7 +163,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 							isPodman={isPodman}
 							networkConfig={containerChartConfigs.diskio}
 							io="disk"
-							title={dockerOrPodman(t`Docker Disk I/O`, isPodman)}
+							title={dockerOrPodman(t`Docker disk I/O`, isPodman)}
 							description={t`Disk throughput of containers`}
 						/>
 					)}
@@ -362,7 +362,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 											isPodman={isPodman}
 											networkConfig={containerChartConfigs.diskio}
 											io="disk"
-											title={dockerOrPodman(t`Docker Disk I/O`, isPodman)}
+											title={dockerOrPodman(t`Docker disk I/O`, isPodman)}
 											description={t`Disk throughput of containers`}
 										/>
 									)}

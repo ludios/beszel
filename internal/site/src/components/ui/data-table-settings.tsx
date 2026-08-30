@@ -251,7 +251,7 @@ export function TableSettingsSection({
 const sectionGridCols = ["", "", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4"]
 
 /**
- * Settings button for a data table with "Sort By" and "Visible Fields" sections.
+ * Settings button for a data table with "Sort by" and "Visible fields" sections.
  * Extra sections (e.g. layout or status filters) can be passed as children and are shown first.
  */
 export function TableSettingsMenu<TData>({ table, children }: { table: Table<TData>; children?: ReactNode }) {
@@ -278,7 +278,7 @@ export function TableSettingsMenu<TData>({ table, children }: { table: Table<TDa
 				>
 					{children}
 					{sortableColumns.length > 0 && (
-						<TableSettingsSection Icon={ArrowUpDownIcon} title={<Trans>Sort By</Trans>}>
+						<TableSettingsSection Icon={ArrowUpDownIcon} title={<Trans>Sort by</Trans>}>
 							{sortableColumns.map((column) => {
 								const isSorted = sorting[0]?.id === column.id
 								let Icon = <span className="w-6"></span>
@@ -305,7 +305,7 @@ export function TableSettingsMenu<TData>({ table, children }: { table: Table<TDa
 						</TableSettingsSection>
 					)}
 					{hideableColumns.length > 0 && (
-						<TableSettingsSection Icon={EyeIcon} title={<Trans>Visible Fields</Trans>}>
+						<TableSettingsSection Icon={EyeIcon} title={<Trans>Visible fields</Trans>}>
 							{hideableColumns.map((column) => (
 								<DropdownMenuCheckboxItem
 									key={column.id}

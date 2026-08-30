@@ -73,14 +73,14 @@ export default memo(function SwapSheet({
 							showTotal={true}
 							dataPoints={[
 								{
-									label: t`Swap Out`,
+									label: t`Swap out`,
 									dataKey: ({ stats }) => stats?.swio?.[1],
 									color: 3,
 									opacity: 0.4,
 									stackId: 0,
 								},
 								{
-									label: t`Swap In`,
+									label: t`Swap in`,
 									dataKey: ({ stats }) => stats?.swio?.[0],
 									color: 2,
 									opacity: 0.4,

@@ -174,7 +174,7 @@ export function DiskUsageChart({ systemData, extraFsName }: { systemData: System
 				}
 				dataPoints={[
 					{
-						label: t`Disk Usage`,
+						label: t`Disk usage`,
 						color: 4,
 						opacity: 0.4,
 						dataKey: percent
@@ -226,7 +226,7 @@ export function InodeUsageChart({ systemData, extraFsName }: { systemData: Syste
 				contentFormatter={percent ? percentContentFormatter : ({ value }) => formatCompactCount(value)}
 				dataPoints={[
 					{
-						label: t`Inode Usage`,
+						label: t`Inode usage`,
 						color: 5,
 						opacity: 0.4,
 						dataKey: percent

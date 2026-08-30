@@ -204,7 +204,7 @@ export function getMonitorColumns({
 		},
 		{
 			id: "ipVersion",
-			meta: { label: () => t`IP Version`, Icon: Layers2Icon },
+			meta: { label: () => t`IP version`, Icon: Layers2Icon },
 			accessorFn: (record) => record.ipVersion ?? 0,
 			header: sortableHeader,
 			cell: ({ getValue }) => {

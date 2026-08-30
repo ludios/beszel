@@ -60,7 +60,7 @@ export function MemoryChart({
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={t`Memory Usage`}
+			title={t`Memory usage`}
 			description={t`Precise utilization at the recorded time`}
 			cornerEl={maxValSelect}
 		>
@@ -99,7 +99,7 @@ export function MemoryChart({
 							]
 						: []),
 					{
-						label: t`Cache / Buffers`,
+						label: t`Cache / buffers`,
 						dataKey: ({ stats }) => (showMax ? null : value(stats, stats?.mem?.[2] ?? gbToBytes(stats?.mb))),
 						color: "hsla(160 60% 45% / 0.5)",
 						opacity: 0.4,
@@ -145,7 +145,7 @@ export function ContainerMemoryChart({
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={title ?? dockerOrPodman(t`Docker Memory Usage`, isPodman)}
+			title={title ?? dockerOrPodman(t`Docker memory usage`, isPodman)}
 			description={description ?? t`Memory usage of containers`}
 			cornerEl={<ContainerFilterBar chartConfig={memoryConfig} store={filterStore} />}
 		>
@@ -201,7 +201,7 @@ export function SwapChart({
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={t`Swap Usage`}
+			title={t`Swap usage`}
 			description={t`Swap space used by the system`}
 			cornerEl={cornerEl}
 		>

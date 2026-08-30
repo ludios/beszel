@@ -43,7 +43,7 @@ import type { QuietHoursRecord, SystemRecord } from "@/types"
 
 export function QuietHours() {
 	const { t } = useLingui()
-	const quietHoursTranslation = t`Quiet Hours`
+	const quietHoursTranslation = t`Quiet hours`
 	const [data, setData] = useState<QuietHoursRecord[]>([])
 	const [dialogOpen, setDialogOpen] = useState(false)
 	const [editingRecord, setEditingRecord] = useState<QuietHoursRecord | null>(null)
@@ -226,7 +226,7 @@ export function QuietHours() {
 							{data.map((record) => (
 								<TableRow key={record.id}>
 									<TableCell className="px-4 py-3">
-										{record.system ? record.expand?.system?.name || record.system : <Trans>All Systems</Trans>}
+										{record.system ? record.expand?.system?.name || record.system : <Trans>All systems</Trans>}
 									</TableCell>
 									<TableCell className="px-4 py-3">
 										{record.type === "daily" ? <Trans>Daily</Trans> : <Trans>One-time</Trans>}
@@ -299,7 +299,7 @@ function QuietHoursDialog({
 	toast: ReturnType<typeof useToast>["toast"]
 }) {
 	const { t } = useLingui()
-	const quietHoursTranslation = t`Quiet Hours`
+	const quietHoursTranslation = t`Quiet hours`
 	const [selectedSystem, setSelectedSystem] = useState(editingRecord?.system || "")
 	const [isGlobal, setIsGlobal] = useState(!editingRecord?.system)
 	const [windowType, setWindowType] = useState<"one-time" | "daily">(editingRecord?.type || "one-time")
@@ -477,7 +477,7 @@ function QuietHoursDialog({
 					<>
 						<div className="grid gap-2">
 							<Label htmlFor="start-datetime">
-								<Trans>Start Time</Trans>
+								<Trans>Start time</Trans>
 							</Label>
 							<Input
 								id="start-datetime"
@@ -491,7 +491,7 @@ function QuietHoursDialog({
 						</div>
 						<div className="grid gap-2">
 							<Label htmlFor="end-datetime">
-								<Trans>End Time</Trans>
+								<Trans>End time</Trans>
 							</Label>
 							<Input
 								id="end-datetime"
@@ -508,7 +508,7 @@ function QuietHoursDialog({
 					<div className="grid gap-2 grid-cols-2">
 						<div>
 							<Label htmlFor="start-time">
-								<Trans>Start Time</Trans>
+								<Trans>Start time</Trans>
 							</Label>
 							<Input
 								className="tabular-nums tracking-tighter"
@@ -521,7 +521,7 @@ function QuietHoursDialog({
 						</div>
 						<div>
 							<Label htmlFor="end-time">
-								<Trans>End Time</Trans>
+								<Trans>End time</Trans>
 							</Label>
 							<Input
 								className="tabular-nums tracking-tighter"

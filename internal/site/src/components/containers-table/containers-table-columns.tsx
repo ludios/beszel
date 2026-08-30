@@ -244,7 +244,7 @@ export const containerChartCols: ColumnDef<ContainerRecord>[] = [
 	},
 	{
 		id: "diskRead",
-		meta: { label: () => t`Disk Read`, Icon: HardDriveDownloadIcon },
+		meta: { label: () => t`Disk read`, Icon: HardDriveDownloadIcon },
 		accessorFn: (record) => (record.diskIo === true ? (record.diskRead ?? 0) : undefined),
 		aggregationFn: sumReported,
 		invertSorting: true,
@@ -265,7 +265,7 @@ export const containerChartCols: ColumnDef<ContainerRecord>[] = [
 	},
 	{
 		id: "diskWrite",
-		meta: { label: () => t`Disk Write`, Icon: HardDriveUploadIcon },
+		meta: { label: () => t`Disk write`, Icon: HardDriveUploadIcon },
 		accessorFn: (record) => (record.diskIo === true ? (record.diskWrite ?? 0) : undefined),
 		aggregationFn: sumReported,
 		invertSorting: true,

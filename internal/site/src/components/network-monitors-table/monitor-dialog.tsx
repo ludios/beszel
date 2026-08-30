@@ -1047,7 +1047,7 @@ function MonitorDialogContent({
 				{optionsSupported && (
 					<div className="grid gap-2">
 						<Label>
-							<Trans>IP Version</Trans>
+							<Trans>IP version</Trans>
 						</Label>
 						<Select
 							value={String(ipVersion)}

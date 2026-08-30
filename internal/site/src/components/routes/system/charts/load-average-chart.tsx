@@ -18,7 +18,7 @@ export function LoadAverageChart({
 		return null
 	}
 	return (
-		<ChartCard empty={dataEmpty} grid={grid} title={t`Load Average`} description={t`System load averages over time`}>
+		<ChartCard empty={dataEmpty} grid={grid} title={t`Load average`} description={t`System load averages over time`}>
 			<LineChartDefault
 				chartData={chartData}
 				contentFormatter={(item) => decimalString(item.value)}

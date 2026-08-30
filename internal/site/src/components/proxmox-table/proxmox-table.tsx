@@ -136,7 +136,7 @@ export default function ProxmoxTable({ systemId }: { systemId?: string }) {
 			<Card className="w-full px-3 py-5 sm:py-6 sm:px-6">
 				<CardHeader className="p-0 px-2 sm:px-1">
 					<CardTitle className="mb-2">
-						<Trans>Proxmox Guests</Trans>
+						<Trans>Proxmox guests</Trans>
 					</CardTitle>
 					<CardDescription>
 						<EmptyMessage systemId={systemId} />
@@ -152,7 +152,7 @@ export default function ProxmoxTable({ systemId }: { systemId?: string }) {
 				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
 					<div className="px-2 sm:px-1">
 						<CardTitle className="mb-2">
-							<Trans>Proxmox Guests</Trans>
+							<Trans>Proxmox guests</Trans>
 						</CardTitle>
 						<CardDescription className="flex">
 							<Trans>Click on a VM or container to view more information.</Trans>

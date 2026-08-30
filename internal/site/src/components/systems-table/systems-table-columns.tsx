@@ -266,7 +266,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 		{
 			id: "loadAverage",
 			accessorFn: ({ info }) => info.la?.reduce((acc, curr) => acc + curr, 0),
-			meta: { label: () => t({ message: "Load Avg", comment: "Short label for load average" }), Icon: HourglassIcon },
+			meta: { label: () => t({ message: "Load", comment: "Short label for load average" }), Icon: HourglassIcon },
 			size: 0,
 			header: sortableHeader,
 			cell(info: CellContext<SystemRecord, unknown>) {
@@ -593,7 +593,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 		{
 			accessorFn: ({ info }) => info.ls || undefined,
 			id: "lastSeen",
-			meta: { label: () => t`Last Seen`, Icon: ClockIcon, hideSortIcon: true },
+			meta: { label: () => t`Last seen`, Icon: ClockIcon, hideSortIcon: true },
 			size: 50,
 			header: sortableHeader,
 			cell(info) {

@@ -369,7 +369,7 @@ export default function NetworkMonitorsTableNew({
 						)}
 						<TableSettingsMenu table={table}>
 							{canGroupByName ? (
-								<TableSettingsSection Icon={GroupIcon} title={<Trans>Group By</Trans>}>
+								<TableSettingsSection Icon={GroupIcon} title={<Trans>Group by</Trans>}>
 									<DropdownMenuCheckboxItem
 										onSelect={(e) => e.preventDefault()}
 										checked={groupByName}

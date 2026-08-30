@@ -7,7 +7,7 @@ export default memo(() => {
 	const { t } = useLingui()
 
 	useEffect(() => {
-		document.title = `${t`Proxmox Guests`} / Beszel`
+		document.title = `${t`Proxmox guests`} / Beszel`
 	}, [t])
 
 	return useMemo(

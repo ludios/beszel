@@ -25,10 +25,10 @@ const contentFormatter = ({ value }: { value: number }) => decimalString(value, 
 /** Series in the order they are shown, with their index in `nie` */
 function getSeries(os?: Os) {
 	const series = [
-		{ index: 1, label: t`Errors Received`, color: 2 },
-		{ index: 0, label: t`Errors Sent`, color: 5 },
-		{ index: 3, label: t`Discards Received`, color: 1 },
-		{ index: 2, label: t`Discards Sent`, color: 3 },
+		{ index: 1, label: t`Errors received`, color: 2 },
+		{ index: 0, label: t`Errors sent`, color: 5 },
+		{ index: 3, label: t`Discards received`, color: 1 },
+		{ index: 2, label: t`Discards sent`, color: 3 },
 	]
 	// macOS doesn't report discards of received packets
 	return os === Os.Darwin ? series.filter(({ index }) => index !== 3) : series
@@ -49,7 +49,7 @@ export function NetworkErrorsChart(props: NetworkErrorsProps) {
 		<ChartCard
 			empty={dataEmpty}
 			grid={grid}
-			title={t`Network Errors & Discards`}
+			title={t`Network errors & discards`}
 			description={t`Packet errors and discards since the previous data point`}
 			cornerEl={<NetworkErrorsSheet {...props} />}
 		>
@@ -75,7 +75,7 @@ function NetworkErrorsSheet({ chartData, grid, dataEmpty, os }: NetworkErrorsPro
 
 	return (
 		<Sheet open={open} onOpenChange={setOpen}>
-			<DialogTitle className="sr-only">{t`Network Errors & Discards`}</DialogTitle>
+			<DialogTitle className="sr-only">{t`Network errors & discards`}</DialogTitle>
 			<SheetTrigger asChild>
 				<IconButton
 					label={t`View more`}

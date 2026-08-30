@@ -128,7 +128,7 @@ export default memo(function CpuCoresSheet({
 
 	return (
 		<Sheet open={cpuCoresOpen} onOpenChange={setCpuCoresOpen}>
-			<DialogTitle className="sr-only">{t`CPU Usage`}</DialogTitle>
+			<DialogTitle className="sr-only">{t`CPU usage`}</DialogTitle>
 			<SheetTrigger asChild>
 				<IconButton
 					label={t`View more`}
@@ -147,7 +147,7 @@ export default memo(function CpuCoresSheet({
 							key="cpu-breakdown"
 							empty={dataEmpty}
 							grid={grid}
-							title={t`CPU Time Breakdown`}
+							title={t`CPU time breakdown`}
 							description={t`Percentage of time spent in each state`}
 							className="min-h-auto"
 						>
@@ -169,7 +169,7 @@ export default memo(function CpuCoresSheet({
 							key="cpu-cores-all"
 							empty={dataEmpty}
 							grid={grid}
-							title={t`CPU Cores`}
+							title={t`CPU cores`}
 							description={t`Per-core average utilization`}
 							className="min-h-auto"
 						>
