@@ -18,6 +18,7 @@ import {
 import { useStore } from "@nanostores/react"
 import { lazy, Suspense, useState } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -52,7 +53,7 @@ export default function Navbar() {
 	const hasProxmox = useStore($hasProxmox)
 
 	return (
-		<div className="flex items-center h-14 md:h-16 bg-card px-4 pe-3 sm:px-6 border border-border/60 bt-0 rounded-md my-4">
+		<Card className="flex items-center p-3 my-4">
 			<Suspense>
 				<CommandPalette open={commandPaletteOpen} setOpen={setCommandPaletteOpen} />
 			</Suspense>
@@ -273,7 +274,7 @@ export default function Navbar() {
 					</Button>
 				)}
 			</div>
-		</div>
+		</Card>
 	)
 }
 
