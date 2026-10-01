@@ -708,7 +708,7 @@ export function AddMonitorDialog({ systemId, monitors }: { systemId?: string; mo
 				<SheetContent className="w-full sm:max-w-xl gap-0">
 					<SheetHeader className="border-b">
 						<SheetTitle>
-							<Trans>Bulk Add {{ foo: t`Network Monitors` }}</Trans>
+							<Trans>Bulk add network monitors</Trans>
 						</SheetTitle>
 						<SheetDescription>
 							<Trans>target[,protocol[,port[,interval[,server[,ipv4|ipv6[,name]]]]]]</Trans>
@@ -762,7 +762,7 @@ export function AddMonitorDialog({ systemId, monitors }: { systemId?: string; mo
 						</div>
 						<SheetFooter className="border-t">
 							<Button type="submit" disabled={bulkLoading || (!systemId && !bulkSelectedSystemIds.size)}>
-								<Trans>Add {{ foo: t`Network Monitors` }}</Trans>
+								<Trans>Add network monitors</Trans>
 							</Button>
 						</SheetFooter>
 					</form>
