@@ -145,7 +145,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 			minSize: 0,
 			accessorKey: "name",
 			id: "system",
-			meta: { label: () => t`System`, Icon: ServerIcon },
+			meta: { label: () => t`Name`, Icon: ServerIcon },
 			sortingFn: (a, b) => a.original.name.localeCompare(b.original.name),
 			filterFn: (() => {
 				const statusTranslations = {
