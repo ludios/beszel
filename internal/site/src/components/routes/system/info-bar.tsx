@@ -139,13 +139,13 @@ export default function InfoBar({
 
 	return (
 		<Card>
-			<div className="grid xl:flex xl:gap-4 px-4 sm:px-6 pt-3 sm:pt-4 pb-5">
+			<div className="grid xl:flex xl:gap-4 p-3">
 				<div className="min-w-0">
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
 						<h1 className="text-2xl sm:text-[1.6rem] font-semibold">{system.name}</h1>
 						<SystemTags tags={system.tags ?? undefined} navigateHome className="flex-wrap" />
 					</div>
-					<div className="flex xl:flex-wrap items-center py-4 xl:p-0 -mt-3 xl:mt-1 gap-3 text-sm text-nowrap opacity-90 max-xl:overflow-x-auto scrollbar-hide -mx-4 px-4 xl:mx-0">
+					<div className="flex xl:flex-wrap items-center py-4 xl:p-0 -mt-3 xl:mt-1 gap-3 text-sm text-nowrap opacity-90 max-xl:overflow-x-auto scrollbar-hide -mx-3 px-3 xl:mx-0">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<div className="capitalize flex gap-2 items-center">
@@ -207,7 +207,7 @@ export default function InfoBar({
 						})}
 					</div>
 				</div>
-				<div className="xl:ms-auto flex items-center gap-2 max-sm:-mb-1">
+				<div className="xl:ms-auto flex items-center gap-2">
 					<ChartTimeSelect className="w-full xl:w-40" agentVersion={chartData.agentVersion} />
 					<ViewMenu
 						grid={grid}

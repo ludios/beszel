@@ -173,18 +173,18 @@ export function ChartCard({
 	return (
 		<Card
 			className={cn(
-				"px-3 pt-5 pb-4 sm:pt-6 sm:pb-5 sm:px-6 odd:last-of-type:col-span-full min-h-full",
+				"p-3 odd:last-of-type:col-span-full min-h-full",
 				{ "col-span-full": !grid },
 				className
 			)}
 			ref={ref}
 		>
-			<CardHeader className="gap-1.5 relative p-0 mb-3 sm:mb-4">
+			<CardHeader className="gap-1.5 relative p-0 mb-3">
 				<CardTitle>{title}</CardTitle>
 				<CardDescription>{description}</CardDescription>
 				{cornerEl && <div className="grid sm:justify-end sm:absolute sm:top-0 sm:end-0 my-1 sm:my-0">{cornerEl}</div>}
 			</CardHeader>
-			<div className="ps-0 -me-1 -ms-3.5 relative group h-54 md:h-56">
+			<div className="ps-0 -me-1 -ms-3 relative group h-54 md:h-56">
 				{
 					<Spinner
 						msg={empty ? t`Waiting for enough records to display` : undefined}
