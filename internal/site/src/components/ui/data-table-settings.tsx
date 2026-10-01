@@ -144,15 +144,18 @@ export function getColumnLabel<TData, TValue>(column: Column<TData, TValue>) {
 	return column.columnDef.meta?.label?.() ?? column.id
 }
 
-/** Sort direction icon, matching the arrows in the settings menu. Dimmed ⇅ when the column isn't sorted. */
+/**
+ * Sort direction icon, matching the arrows in the settings menu. Dimmed ⇅ when the column isn't sorted.
+ * Sits at the end edge of the header button.
+ */
 function SortIcon({ sorted }: { sorted: false | "asc" | "desc" }) {
 	if (sorted === "desc") {
-		return <ArrowUpIcon className="size-4" />
+		return <ArrowUpIcon className="ms-auto size-4" />
 	}
 	if (sorted === "asc") {
-		return <ArrowDownIcon className="size-4" />
+		return <ArrowDownIcon className="ms-auto size-4" />
 	}
-	return <ArrowUpDownIcon className="size-4 opacity-50" />
+	return <ArrowUpDownIcon className="ms-auto size-4 opacity-50" />
 }
 
 /**
@@ -176,7 +179,7 @@ export function sortableHeader<TData, TValue>({ column }: HeaderContext<TData, T
 	return (
 		<Button
 			className={cn(
-				"h-9 px-3 flex items-center gap-2 duration-50",
+				"w-full justify-start h-9 px-3 flex items-center gap-2 duration-50",
 				sorted && "bg-accent/70 light:bg-accent text-accent-foreground/90"
 			)}
 			variant="ghost"
