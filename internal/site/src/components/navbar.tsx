@@ -105,7 +105,7 @@ export default function Navbar() {
 								className="flex items-center"
 							>
 								<ContainerIcon className="h-4 w-4 me-2.5" strokeWidth={1.5} />
-								<Trans>All containers</Trans>
+								<Trans>Containers</Trans>
 							</DropdownMenuItem>
 							{hasProxmox && (
 								<DropdownMenuItem
@@ -183,7 +183,7 @@ export default function Navbar() {
 						</Link>
 					</TooltipTrigger>
 					<TooltipContent>
-						<Trans>All containers</Trans>
+						<Trans>Containers</Trans>
 					</TooltipContent>
 				</Tooltip>
 				{hasProxmox && (

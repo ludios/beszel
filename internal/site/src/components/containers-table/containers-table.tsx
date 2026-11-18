@@ -28,7 +28,7 @@ import { pb, queueUserSettings } from "@/lib/api"
 import { mergeContainerRecords } from "@/lib/containers"
 import type { ContainerRecord } from "@/types"
 import { containerChartCols } from "@/components/containers-table/containers-table-columns"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardTitle } from "@/components/ui/card"
 import { type ContainerHealth, ContainerHealthLabels } from "@/lib/enums"
 import { cn, matchesTableFilter } from "@/lib/utils"
 import { Sheet, SheetTitle, SheetHeader, SheetContent, SheetDescription } from "../ui/sheet"
@@ -196,34 +196,27 @@ export default function ContainersTable({ systemId }: { systemId?: string }) {
 
 	return (
 		<Card className="@container w-full p-3">
-			<CardHeader className="p-0 mb-3">
-				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
-					<div>
-						<CardTitle className="mb-2">
-							<Trans>All containers</Trans>
-						</CardTitle>
-						<CardDescription className="flex">
-							<Trans>Click on a container to view more information.</Trans>
-						</CardDescription>
-					</div>
-					<div className="flex gap-2 ms-auto w-full md:w-auto">
-						<TableFilterInput value={globalFilter} onChange={table.setGlobalFilter} />
-						<TableSettingsMenu table={table}>
-							{hasStack ? (
-								<TableSettingsSection Icon={GroupIcon} title={<Trans>Group by</Trans>}>
-									<DropdownMenuCheckboxItem
-										onSelect={(e) => e.preventDefault()}
-										checked={groupByStack}
-										onCheckedChange={(value) => setGroupByStack(!!value)}
-									>
-										{t({ message: "Stack", context: "Docker stack" })}
-									</DropdownMenuCheckboxItem>
-								</TableSettingsSection>
-							) : null}
-						</TableSettingsMenu>
-					</div>
+			<div className="grid md:flex gap-x-5 gap-y-3 items-center mb-3">
+				<CardTitle>
+					<Trans>Containers</Trans>
+				</CardTitle>
+				<div className="flex gap-2 ms-auto w-full md:w-auto">
+					<TableFilterInput value={globalFilter} onChange={table.setGlobalFilter} />
+					<TableSettingsMenu table={table}>
+						{hasStack ? (
+							<TableSettingsSection Icon={GroupIcon} title={<Trans>Group by</Trans>}>
+								<DropdownMenuCheckboxItem
+									onSelect={(e) => e.preventDefault()}
+									checked={groupByStack}
+									onCheckedChange={(value) => setGroupByStack(!!value)}
+								>
+									{t({ message: "Stack", context: "Docker stack" })}
+								</DropdownMenuCheckboxItem>
+							</TableSettingsSection>
+						) : null}
+					</TableSettingsMenu>
 				</div>
-			</CardHeader>
+			</div>
 			<div className="rounded-md">
 				<AllContainersTable
 					table={table}
