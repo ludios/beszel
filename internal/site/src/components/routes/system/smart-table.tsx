@@ -33,7 +33,7 @@ import {
 	ServerIcon,
 	Trash2Icon,
 } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { DataTablePagination, usePagination } from "@/components/ui/data-table-pagination"
 import {
@@ -154,7 +154,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		header: sortableHeader,
 		cell: ({ getValue }) => {
 			const allSystems = useStore($allSystemsById)
-			return <div className="ms-1.5 max-w-44 truncate">{allSystems[getValue() as string]?.name ?? ""}</div>
+			return <div className="max-w-44 truncate">{allSystems[getValue() as string]?.name ?? ""}</div>
 		},
 	},
 	{
@@ -164,13 +164,13 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		sortingFn: sortByText("name"),
 		header: sortableHeader,
 		cell: ({ getValue }) => (
-			<div className="font-medium ms-1 max-w-44 truncate" title={getValue() as string}>
+			<div className="font-medium max-w-44 truncate" title={getValue() as string}>
 				{getValue() as string}
 			</div>
 		),
 		aggregatedCell: ({ row }) => {
 			const allSystems = useStore($allSystemsById)
-			return <GroupNameCell row={row} label={allSystems[row.original.system]?.name ?? ""} className="ms-1 max-w-52" />
+			return <GroupNameCell row={row} label={allSystems[row.original.system]?.name ?? ""} className="max-w-52" />
 		},
 	},
 	{
@@ -179,7 +179,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		sortingFn: sortByText("model"),
 		header: sortableHeader,
 		cell: ({ getValue }) => (
-			<div className="ms-1 max-w-44 truncate" title={getValue() as string}>
+			<div className="max-w-44 truncate" title={getValue() as string}>
 				{getValue() as string}
 			</div>
 		),
@@ -190,7 +190,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		aggregationFn: "sum",
 		invertSorting: true,
 		header: sortableHeader,
-		cell: ({ getValue }) => <span className="ms-1">{formatCapacity(getValue() as number)}</span>,
+		cell: ({ getValue }) => formatCapacity(getValue() as number),
 	},
 	{
 		accessorKey: "state",
@@ -200,7 +200,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		cell: ({ getValue }) => {
 			const status = getValue() as string
 			return (
-				<Badge className="ms-1" variant={status === "PASSED" ? "success" : status === "FAILED" ? "danger" : "warning"}>
+				<Badge variant={status === "PASSED" ? "success" : status === "FAILED" ? "danger" : "warning"}>
 					{status}
 				</Badge>
 			)
@@ -212,7 +212,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		sortingFn: sortByText("type"),
 		header: sortableHeader,
 		cell: ({ getValue }) => (
-			<Badge variant="outline" className="ms-1 uppercase">
+			<Badge variant="outline" className="uppercase">
 				{getValue() as string}
 			</Badge>
 		),
@@ -227,13 +227,13 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 			const hours = getValue() as number | undefined
 			// hours is stored as 0 when the device doesn't report it (e.g. eMMC, mdraid)
 			if (!hours) {
-				return <div className="text-sm text-muted-foreground ms-1">N/A</div>
+				return <div className="text-muted-foreground">N/A</div>
 			}
 			const seconds = hours * 3600
 			return (
-				<div className="text-sm ms-1">
-					<div>{secondsToString(seconds, "hour")}</div>
-					<div className="text-muted-foreground text-xs">{secondsToString(seconds, "day")}</div>
+				<div className="flex items-baseline gap-2">
+					{secondsToString(seconds, "hour")}
+					<span className="text-muted-foreground text-xs">{secondsToString(seconds, "day")}</span>
 				</div>
 			)
 		},
@@ -247,9 +247,9 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		cell: ({ getValue }) => {
 			const cycles = getValue() as number | undefined
 			if (!cycles) {
-				return <div className="text-muted-foreground ms-1">N/A</div>
+				return <div className="text-muted-foreground">N/A</div>
 			}
-			return <span className="ms-1">{formatNumber(cycles)}</span>
+			return formatNumber(cycles)
 		},
 	},
 	{
@@ -261,10 +261,10 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 		cell: ({ getValue }) => {
 			const temp = getValue() as number | null | undefined
 			if (!temp) {
-				return <div className="text-muted-foreground ms-1">N/A</div>
+				return <div className="text-muted-foreground">N/A</div>
 			}
 			const { value, unit } = formatTemperature(temp)
-			return <span className="ms-1">{`${value} ${unit}`}</span>
+			return `${value} ${unit}`
 		},
 	},
 	// {
@@ -291,7 +291,7 @@ export const createColumns = (): ColumnDef<SmartDeviceRecord>[] => [
 			// if today, use hourWithSeconds, otherwise use formatShortDate
 			const formatter =
 				new Date(timestamp).toDateString() === new Date().toDateString() ? hourWithSeconds : formatShortDate
-			return <span className="ms-1 tabular-nums">{formatter(timestamp)}</span>
+			return <span className="tabular-nums">{formatter(timestamp)}</span>
 		},
 	},
 ]
@@ -458,7 +458,7 @@ export default function DisksTable({ systemId }: { systemId?: string }) {
 								<Button
 									variant="ghost"
 									size="icon"
-									className="size-10"
+									className="size-7"
 									onClick={(event) => event.stopPropagation()}
 									onMouseDown={(event) => event.stopPropagation()}
 								>
@@ -569,13 +569,8 @@ export default function DisksTable({ systemId }: { systemId?: string }) {
 		<div>
 			<Card className="@container w-full p-3">
 				<CardHeader className="p-0 mb-3">
-					<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
-						<div>
-							<CardTitle className="mb-2">S.M.A.R.T.</CardTitle>
-							<CardDescription className="flex">
-								<Trans>Click on a device to view more information.</Trans>
-							</CardDescription>
-						</div>
+					<div className="flex gap-3 w-full items-center">
+						<CardTitle>S.M.A.R.T.</CardTitle>
 						<div className="flex gap-2 ms-auto w-full md:w-auto">
 							<TableFilterInput value={globalFilter} onChange={table.setGlobalFilter} />
 							<TableSettingsMenu table={table}>
@@ -609,6 +604,12 @@ export default function DisksTable({ systemId }: { systemId?: string }) {
 	)
 }
 
+/**
+ * Height of a table row, in px. Must be at least as tall as the tallest cell content - the 28px
+ * actions button - plus the collapsed row border, or rows on a page vary in height.
+ */
+const ROW_HEIGHT = 32
+
 const SmartDevicesTable = memo(function SmartDevicesTable({
 	table,
 	rows,
@@ -640,7 +641,7 @@ const SmartDevicesTable = memo(function SmartDevicesTable({
 									visibleColumnsKey={visibleColumnsKey}
 								/>
 							),
-							(row) => <GroupRow key={row.id} row={row} cellClassName="md:ps-5 py-0" height={65} />
+							(row) => <GroupRow key={row.id} row={row} cellClassName="py-0 px-3" height={ROW_HEIGHT} />
 						)
 					) : (
 						<TableRow>
@@ -665,7 +666,7 @@ function SmartTableHead({ table }: { table: TableType<SmartDeviceRecord> }) {
 			{table.getHeaderGroups().map((headerGroup) => (
 				<TableRow key={headerGroup.id}>
 					{headerGroup.headers.map((header) => (
-						<TableHead key={header.id} className="px-2">
+						<TableHead key={header.id} className="h-8 px-1.5 [&>*]:h-7 [&>*]:px-1.5 [&>*]:py-0">
 							{header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
 						</TableHead>
 					))}
@@ -695,9 +696,9 @@ const SmartDeviceTableRow = memo(function SmartDeviceTableRow({
 			{row.getVisibleCells().map((cell, i) => (
 				<TableCell
 					key={cell.id}
-					className={cn("md:ps-5 py-0", i === 0 && isInGroup(row) && "ps-10 md:ps-10")}
+					className={cn("py-0 px-3", i === 0 && isInGroup(row) && "ps-8.5")}
 					style={{
-						height: 65,
+						height: ROW_HEIGHT,
 					}}
 				>
 					{flexRender(cell.column.columnDef.cell, cell.getContext())}
