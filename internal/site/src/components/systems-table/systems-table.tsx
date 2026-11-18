@@ -67,10 +67,10 @@ type StatusFilter = "all" | SystemRecord["status"]
 const preloadSystemDetail = runOnce(() => import("@/components/routes/system.tsx"))
 
 /**
- * Height of a table row, in px. Must be at least as tall as the tallest cell content - the 40px
+ * Height of a table row, in px. Must be at least as tall as the tallest cell content - the 28px
  * icon buttons in the actions column - plus the collapsed row border, or rows on a page vary in height.
  */
-const ROW_HEIGHT = 42
+const ROW_HEIGHT = 32
 
 /**
  * Sorts tag groups by tag name when sorting by system. Systems without tags have no value
@@ -337,7 +337,7 @@ export default function SystemsTable() {
 
 	const CardHead = useMemo(() => {
 		return (
-			<div className="grid md:flex gap-x-5 gap-y-3 items-center mb-3 sm:mb-4">
+			<div className="grid md:flex gap-x-5 gap-y-3 items-center mb-3">
 				<CardTitle>
 					<Trans>Machines</Trans>
 				</CardTitle>
@@ -409,7 +409,7 @@ export default function SystemsTable() {
 	return (
 		<Card
 			className={cn(
-				"w-full px-3 py-5 sm:py-6 sm:px-6",
+				"w-full p-3",
 				// in table view, grow past the layout width rather than let the table overflow the card
 				viewMode === "table" && "w-min min-w-full"
 			)}
@@ -480,6 +480,7 @@ const AllSystemsTable = memo(
 										key={row.id}
 										row={row}
 										height={ROW_HEIGHT}
+										cellClassName="py-0 px-3"
 										className="relative safari:transform-3d border-border bg-muted/60 hover:bg-muted/80 dark:hover:bg-muted/80"
 									/>
 								) : (
@@ -507,12 +508,14 @@ const AllSystemsTable = memo(
 function SystemsTableHead({ table }: { table: TableType<SystemRecord> }) {
 	useLinguiContext()
 	return (
-		<TableHeader className="sticky top-0 z-50 w-full border-b-2">
+		// before:hidden drops index.css's band above sticky headers: it covers gaps at the top of a
+		// scrolling box, but this table scrolls with the page, where it would only hide the top border
+		<TableHeader className="sticky top-0 z-50 w-full border-b-2 before:hidden">
 			{table.getHeaderGroups().map((headerGroup) => (
 				<tr key={headerGroup.id}>
 					{headerGroup.headers.map((header) => {
 						return (
-							<TableHead className="px-1.5" key={header.id}>
+							<TableHead className="h-8 px-1.5 [&>*]:h-7 [&>*]:px-1.5 [&>*]:py-0" key={header.id}>
 								{flexRender(header.column.columnDef.header, header.getContext())}
 							</TableHead>
 						)
@@ -543,7 +546,7 @@ const SystemTableRow = memo(
 								height: ROW_HEIGHT,
 							}}
 							// in a tag group, line the system up with the tag after the group row's chevron
-							className={cn("py-0 ps-4.5", i === 0 && isInGroup(row) && "ps-10.5")}
+							className={cn("py-0 px-3", i === 0 && isInGroup(row) && "ps-9")}
 						>
 							{i === 0 && isInGroup(row) && (
 								// paused rows are already at half opacity, so this keeps the bar even along the group

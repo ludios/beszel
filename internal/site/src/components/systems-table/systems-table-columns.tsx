@@ -665,7 +665,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 			meta: { label: () => t({ message: "Actions", comment: "Table column" }) },
 			size: 50,
 			cell: ({ row }) => (
-				<div className="relative z-10 flex justify-end items-center gap-1 -ms-3">
+				<div className="relative z-10 flex justify-end items-center gap-1 -ms-3 [&_button]:size-7">
 					<AlertButton system={row.original} />
 					<ActionsButton system={row.original} />
 				</div>
