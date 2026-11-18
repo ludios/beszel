@@ -171,7 +171,7 @@ describe("debounceByKey", () => {
 describe("formatBytes", () => {
 	test("bytes use decimal divisors and labels", () => {
 		expect(formatBytes(50)).toEqual({ value: 50, unit: "B" })
-		expect(formatBytes(1000)).toEqual({ value: 1, unit: "KB" })
+		expect(formatBytes(1000)).toEqual({ value: 1, unit: "kB" })
 		expect(formatBytes(1000 ** 2)).toEqual({ value: 1, unit: "MB" })
 		expect(formatBytes(1000 ** 3)).toEqual({ value: 1, unit: "GB" })
 		expect(formatBytes(2 * 1000 ** 4)).toEqual({ value: 2, unit: "TB" })
@@ -183,7 +183,7 @@ describe("formatBytes", () => {
 	})
 
 	test("bits use decimal divisors and labels", () => {
-		expect(formatBytes(125, true, Unit.Bits)).toEqual({ value: 1, unit: "Kbps" })
+		expect(formatBytes(125, true, Unit.Bits)).toEqual({ value: 1, unit: "kbps" })
 		expect(formatBytes(125_000_000, false, Unit.Bits)).toEqual({ value: 1, unit: "Gb" })
 	})
 })

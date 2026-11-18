@@ -334,14 +334,20 @@ export function formatTemperature(celsius: number, unit?: Unit): { value: number
 }
 
 /**
- * Format storage or network bytes to user's preferred unit, using decimal units (1 KB = 1000 bytes).
+ * Format storage or network bytes to user's preferred unit, using decimal units (1 kB = 1000 bytes).
  * Use formatMemory for memory sizes.
+ * @param size number of bytes (or megabytes, if isMegabytes)
+ * @param perSecond whether size is a rate; appends "/s" or "ps" to the unit
+ * @param unit Unit.Bytes or Unit.Bits
+ * @param isMegabytes whether size is in stored "megabytes" (1024 * 1024 bytes) rather than bytes
+ * @param min_kilo never pick a unit below kB (or kb), so small values show as fractions of a kB
  */
 export function formatBytes(
 	size: number,
 	perSecond = false,
 	unit = Unit.Bytes,
-	isMegabytes = false
+	isMegabytes = false,
+	min_kilo = false
 ): { value: number; unit: string } {
 	// stored "megabytes" are 1024 * 1024 bytes, regardless of the unit displayed
 	if (isMegabytes) size *= 1024 * 1024
@@ -350,8 +356,8 @@ export function formatBytes(
 	if (unit == Unit.Bits) {
 		const bits = size * 8
 		const suffix = perSecond ? "ps" : ""
-		if (bits < 1000) return { value: bits, unit: `b${suffix}` }
-		if (bits < 1_000_000) return { value: bits / 1_000, unit: `Kb${suffix}` }
+		if (bits < 1000 && !min_kilo) return { value: bits, unit: `b${suffix}` }
+		if (bits < 1_000_000) return { value: bits / 1_000, unit: `kb${suffix}` }
 		if (bits < 1_000_000_000)
 			return {
 				value: bits / 1_000_000,
@@ -369,8 +375,8 @@ export function formatBytes(
 	}
 	// bytes
 	const suffix = perSecond ? "/s" : ""
-	if (size < 100) return { value: size, unit: `B${suffix}` }
-	if (size < 1000 ** 2) return { value: size / 1000, unit: `KB${suffix}` }
+	if (size < 100 && !min_kilo) return { value: size, unit: `B${suffix}` }
+	if (size < 1000 ** 2) return { value: size / 1000, unit: `kB${suffix}` }
 	if (size < 1000 ** 3) return { value: size / 1000 ** 2, unit: `MB${suffix}` }
 	if (size < 1000 ** 4) return { value: size / 1000 ** 3, unit: `GB${suffix}` }
 	return { value: size / 1000 ** 4, unit: `TB${suffix}` }

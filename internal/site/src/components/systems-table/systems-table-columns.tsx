@@ -315,17 +315,17 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 				}
 				const { bs, br, bb } = row.info
 				const format = (bytes: number) => {
-					const { value, unit } = formatBytes(bytes, true, userSettings.unitNet, false)
+					const { value, unit } = formatBytes(bytes, true, userSettings.unitNet, false, true)
 					return `${decimalString(value, value >= 100 ? 1 : 2)} ${unit}`
 				}
-				// one-letter unit (5.8K) so both directions fit in the width of the header
+				// one-letter unit (5.8k) so both directions fit in the width of the header
 				const formatCompact = (bytes: number) => {
-					const { value, unit } = formatBytes(bytes, true, userSettings.unitNet, false)
+					const { value, unit } = formatBytes(bytes, true, userSettings.unitNet, false, true)
 					return (
-						<>
+						<span>
 							{value >= 100 ? Math.round(value) : decimalString(value, 1)}
 							<span className="text-muted-foreground">{unit[0]}</span>
-						</>
+						</span>
 					)
 				}
 				// the hub always sets both (zero included), so they are only missing on records saved by older hubs
@@ -334,14 +334,14 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 						<Link
 							tabIndex={-1}
 							href={getPagePath($router, "system", { id: row.id })}
-							className="relative z-10 flex w-fit gap-1 tabular-nums whitespace-nowrap"
+							className="relative z-10 flex justify-end gap-2 tabular-nums whitespace-nowrap"
 							title={`↑ ${format(bs)}  ↓ ${format(br)}`}
 						>
-							{/* min width keeps the download arrows aligned between rows */}
-							<span className="min-w-[3.75em]">
+							{/* min widths keep the arrows aligned between rows, with the values right-aligned after them */}
+							<span className="min-w-[3.75em] flex justify-between gap-1">
 								<span className="text-muted-foreground">↑</span> {formatCompact(bs)}
 							</span>
-							<span>
+							<span className="min-w-[3.75em] flex justify-between gap-1">
 								<span className="text-muted-foreground">↓</span> {formatCompact(br)}
 							</span>
 						</Link>
@@ -350,7 +350,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 				if (bb === undefined) {
 					return null
 				}
-				return <span className="tabular-nums whitespace-nowrap">{format(bb)}</span>
+				return <span className="block text-end tabular-nums whitespace-nowrap">{format(bb)}</span>
 			},
 		},
 		{
