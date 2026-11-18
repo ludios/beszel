@@ -54,7 +54,7 @@ import { cn, runOnce } from "@/lib/utils"
 import type { SystemRecord } from "@/types"
 import AlertButton from "../alerts/alert-button"
 import { $router, Link } from "../router"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card"
 import { ActionsButton } from "../system-actions-button"
 import { SystemsTableColumns, IndicatorDot, useLoadOsDetails } from "./systems-table-columns"
 import { SystemTags } from "../tags/tag-badge"
@@ -337,65 +337,57 @@ export default function SystemsTable() {
 
 	const CardHead = useMemo(() => {
 		return (
-			<CardHeader className="p-0 mb-3 sm:mb-4">
-				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
-					<div className="px-2 sm:px-1">
-						<CardTitle className="mb-2">
-							<Trans>All systems</Trans>
-						</CardTitle>
-						<CardDescription className="flex">
-							<Trans>Click on a system to view more information.</Trans>
-						</CardDescription>
-					</div>
-
-					<div className="flex gap-2 ms-auto w-full md:w-auto">
-						<TableFilterInput value={filter} onChange={setFilter} />
-						<TagFilterMenu activeTags={activeTags} />
-						<TableSettingsMenu table={table}>
-							<TableSettingsSection Icon={LayoutGridIcon} title={<Trans>Layout</Trans>}>
-								<DropdownMenuRadioGroup value={viewMode} onValueChange={handleViewModeChange}>
-									<DropdownMenuRadioItem value="table" onSelect={(e) => e.preventDefault()} className="gap-2">
-										<LayoutListIcon className="size-4" />
-										<Trans>Table</Trans>
-									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem value="grid" onSelect={(e) => e.preventDefault()} className="gap-2">
-										<LayoutGridIcon className="size-4" />
-										<Trans>Grid</Trans>
-									</DropdownMenuRadioItem>
-								</DropdownMenuRadioGroup>
-								{allTags.length > 0 && (
-									<>
-										<DropdownMenuSeparator />
-										<DropdownMenuCheckboxItem
-											checked={groupByTag}
-											onCheckedChange={(value) => setGroupByTag(!!value)}
-											onSelect={(e) => e.preventDefault()}
-										>
-											<Trans>Group by tag</Trans>
-										</DropdownMenuCheckboxItem>
-									</>
-								)}
-							</TableSettingsSection>
-							<TableSettingsSection Icon={FilterIcon} title={<Trans>Status</Trans>}>
-								<DropdownMenuRadioGroup value={statusFilter} onValueChange={handleStatusFilterChange}>
-									<DropdownMenuRadioItem value="all" onSelect={(e) => e.preventDefault()}>
-										<Trans>All systems</Trans>
-									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem value="up" onSelect={(e) => e.preventDefault()}>
-										<Trans>Up ({upSystemsLength})</Trans>
-									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem value="down" onSelect={(e) => e.preventDefault()}>
-										<Trans>Down ({downSystemsLength})</Trans>
-									</DropdownMenuRadioItem>
-									<DropdownMenuRadioItem value="paused" onSelect={(e) => e.preventDefault()}>
-										<Trans>Paused ({pausedSystemsLength})</Trans>
-									</DropdownMenuRadioItem>
-								</DropdownMenuRadioGroup>
-							</TableSettingsSection>
-						</TableSettingsMenu>
-					</div>
+			<div className="grid md:flex gap-x-5 gap-y-3 items-center mb-3 sm:mb-4">
+				<CardTitle>
+					<Trans>Machines</Trans>
+				</CardTitle>
+				<div className="flex gap-2 ms-auto w-full md:w-auto">
+					<TableFilterInput value={filter} onChange={setFilter} />
+					<TagFilterMenu activeTags={activeTags} />
+					<TableSettingsMenu table={table}>
+						<TableSettingsSection Icon={LayoutGridIcon} title={<Trans>Layout</Trans>}>
+							<DropdownMenuRadioGroup value={viewMode} onValueChange={handleViewModeChange}>
+								<DropdownMenuRadioItem value="table" onSelect={(e) => e.preventDefault()} className="gap-2">
+									<LayoutListIcon className="size-4" />
+									<Trans>Table</Trans>
+								</DropdownMenuRadioItem>
+								<DropdownMenuRadioItem value="grid" onSelect={(e) => e.preventDefault()} className="gap-2">
+									<LayoutGridIcon className="size-4" />
+									<Trans>Grid</Trans>
+								</DropdownMenuRadioItem>
+							</DropdownMenuRadioGroup>
+							{allTags.length > 0 && (
+								<>
+									<DropdownMenuSeparator />
+									<DropdownMenuCheckboxItem
+										checked={groupByTag}
+										onCheckedChange={(value) => setGroupByTag(!!value)}
+										onSelect={(e) => e.preventDefault()}
+									>
+										<Trans>Group by tag</Trans>
+									</DropdownMenuCheckboxItem>
+								</>
+							)}
+						</TableSettingsSection>
+						<TableSettingsSection Icon={FilterIcon} title={<Trans>Status</Trans>}>
+							<DropdownMenuRadioGroup value={statusFilter} onValueChange={handleStatusFilterChange}>
+								<DropdownMenuRadioItem value="all" onSelect={(e) => e.preventDefault()}>
+									<Trans>All systems</Trans>
+								</DropdownMenuRadioItem>
+								<DropdownMenuRadioItem value="up" onSelect={(e) => e.preventDefault()}>
+									<Trans>Up ({upSystemsLength})</Trans>
+								</DropdownMenuRadioItem>
+								<DropdownMenuRadioItem value="down" onSelect={(e) => e.preventDefault()}>
+									<Trans>Down ({downSystemsLength})</Trans>
+								</DropdownMenuRadioItem>
+								<DropdownMenuRadioItem value="paused" onSelect={(e) => e.preventDefault()}>
+									<Trans>Paused ({pausedSystemsLength})</Trans>
+								</DropdownMenuRadioItem>
+							</DropdownMenuRadioGroup>
+						</TableSettingsSection>
+					</TableSettingsMenu>
 				</div>
-			</CardHeader>
+			</div>
 		)
 	}, [
 		visibleColumns.length,
