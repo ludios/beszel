@@ -410,7 +410,10 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 	}
 
 	return (
-		<div className="grid gap-4 mb-14 overflow-x-clip">
+		// no overflow-x-clip: the services table has no inner scrolling, so when it is wider
+		// than the viewport the page must scroll sideways rather than clip the columns
+		// grid-cols-1: without it, that table's width would also be the width of every card
+		<div className="grid grid-cols-1 gap-4 mb-14">
 			{/* system info */}
 			<InfoBar
 				system={system}

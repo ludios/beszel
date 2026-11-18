@@ -50,6 +50,12 @@ async function getSystemdLogsHtml(systemId: string, serviceName: string): Promis
 		: ""
 }
 
+/**
+ * Height of a table row, in px: the tallest cell content (a badge or a line of text) plus
+ * breathing room and the collapsed row border.
+ */
+const ROW_HEIGHT = 42
+
 export default function SystemdTable({ systemId }: { systemId?: string }) {
 	const loadTime = Date.now()
 	const [data, setData] = useState<SystemdRecord[]>([])
@@ -180,7 +186,8 @@ export default function SystemdTable({ systemId }: { systemId?: string }) {
 	}
 
 	return (
-		<Card className="@container w-full px-3 py-5 sm:py-6 sm:px-6">
+		// w-min lets the card grow past the layout width rather than let the table overflow the card
+		<Card className="w-min min-w-full px-3 py-5 sm:py-6 sm:px-6">
 			<CardHeader className="p-0 mb-3 sm:mb-4">
 				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
 					<div className="px-2 sm:px-1">
@@ -238,7 +245,8 @@ const AllSystemdTable = memo(function AllSystemdTable({
 	}
 
 	return (
-		<div className="max-w-full relative overflow-auto border rounded-md">
+		// no overflow-auto: the page is the scroll container, so the sticky header pins to the viewport
+		<div className="relative border rounded-md">
 			<table className="text-sm w-full h-full text-nowrap">
 				<SystemdTableHead table={table} />
 				<TableBody>
@@ -772,7 +780,9 @@ function SystemdSheet({
 
 function SystemdTableHead({ table }: { table: TableType<SystemdRecord> }) {
 	return (
-		<TableHeader className="sticky top-0 z-50 w-full border-b-2">
+		// before:hidden drops index.css's band above sticky headers: this table scrolls with the page,
+		// so the band would show at rest as a strip over the table's top border
+		<TableHeader className="sticky top-0 z-50 w-full border-b-2 before:hidden">
 			{table.getHeaderGroups().map((headerGroup) => (
 				<tr key={headerGroup.id}>
 					{headerGroup.headers.map((header) => {
@@ -810,7 +820,7 @@ const SystemdTableRow = memo(function SystemdTableRow({
 					key={cell.id}
 					className="py-0"
 					style={{
-						height: 54,
+						height: ROW_HEIGHT,
 					}}
 				>
 					{flexRender(cell.column.columnDef.cell, cell.getContext())}
