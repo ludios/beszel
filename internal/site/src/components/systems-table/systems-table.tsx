@@ -67,6 +67,12 @@ type StatusFilter = "all" | SystemRecord["status"]
 const preloadSystemDetail = runOnce(() => import("@/components/routes/system.tsx"))
 
 /**
+ * Height of a table row, in px. Must be at least as tall as the tallest cell content - the 40px
+ * icon buttons in the actions column - plus the collapsed row border, or rows on a page vary in height.
+ */
+const ROW_HEIGHT = 42
+
+/**
  * Sorts tag groups by tag name when sorting by system. Systems without tags have no value
  * there (see the system column's aggregationFn), so sortUndefined keeps them last either way.
  * By other columns with a custom sort, groups keep tag order.
@@ -409,7 +415,13 @@ export default function SystemsTable() {
 	])
 
 	return (
-		<Card className="w-full px-3 py-5 sm:py-6 sm:px-6">
+		<Card
+			className={cn(
+				"w-full px-3 py-5 sm:py-6 sm:px-6",
+				// in table view, grow past the layout width rather than let the table overflow the card
+				viewMode === "table" && "w-min min-w-full"
+			)}
+		>
 			{CardHead}
 			{viewMode === "table" ? (
 				// table layout
@@ -463,10 +475,9 @@ const AllSystemsTable = memo(
 		colLength: number
 		isLoading: boolean
 	}) => {
-		// based on all filtered rows rather than the current page, so every page uses the same height
-		const rowHeight = table.getPrePaginationRowModel().rows.length > 10 ? 56 : 60
 		return (
-			<div className="max-w-full relative overflow-auto border rounded-md">
+			// no overflow-auto: the page is the scroll container, so the sticky header pins to the viewport
+			<div className="relative border rounded-md">
 				<table className="text-sm w-full h-full">
 					<SystemsTableHead table={table} />
 					<TableBody onMouseEnter={preloadSystemDetail}>
@@ -476,11 +487,11 @@ const AllSystemsTable = memo(
 									<GroupRow
 										key={row.id}
 										row={row}
-										height={rowHeight - 12}
+										height={ROW_HEIGHT}
 										className="relative safari:transform-3d border-border bg-muted/60 hover:bg-muted/80 dark:hover:bg-muted/80"
 									/>
 								) : (
-									<SystemTableRow key={row.id} row={row} rowHeight={rowHeight} colLength={colLength} />
+									<SystemTableRow key={row.id} row={row} colLength={colLength} />
 								)
 							)
 						) : (
@@ -521,7 +532,7 @@ function SystemsTableHead({ table }: { table: TableType<SystemRecord> }) {
 }
 
 const SystemTableRow = memo(
-	({ row, rowHeight, colLength }: { row: Row<SystemRecord>; rowHeight: number; colLength: number }) => {
+	({ row, colLength }: { row: Row<SystemRecord>; colLength: number }) => {
 		const system = row.original
 		const { t } = useLingui()
 		return useMemo(() => {
@@ -537,7 +548,7 @@ const SystemTableRow = memo(
 							key={cell.id}
 							style={{
 								width: cell.column.getSize(),
-								height: rowHeight,
+								height: ROW_HEIGHT,
 							}}
 							// in a tag group, line the system up with the tag after the group row's chevron
 							className={cn("py-0 ps-4.5", i === 0 && isInGroup(row) && "ps-10.5")}
@@ -554,7 +565,7 @@ const SystemTableRow = memo(
 					))}
 				</TableRow>
 			)
-		}, [system, system.status, colLength, rowHeight, t])
+		}, [system, system.status, colLength, t])
 	}
 )
 
