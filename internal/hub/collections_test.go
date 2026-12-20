@@ -37,6 +37,8 @@ func TestCollectionRulesDefault(t *testing.T) {
 	assert.Equal(t, usersCollection.PasswordAuth.IdentityFields, []string{"email"})
 	assert.Nil(t, usersCollection.CreateRule)
 	assert.False(t, usersCollection.MFA.Enabled)
+	// logins last as long as PocketBase allows (~3 years)
+	assert.EqualValues(t, 94670856, usersCollection.AuthToken.Duration)
 
 	// superusers collection
 	superusersCollection, err := hub.FindCollectionByNameOrId(core.CollectionNameSuperusers)

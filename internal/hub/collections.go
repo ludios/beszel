@@ -13,6 +13,10 @@ type collectionRules struct {
 	delete *string
 }
 
+// maxAuthTokenDurationSeconds is the longest auth token lifetime PocketBase
+// accepts for a collection (~3 years).
+const maxAuthTokenDurationSeconds = 94670856
+
 // setCollectionAuthSettings applies Beszel's collection auth settings.
 func setCollectionAuthSettings(app core.App) error {
 	usersCollection, err := app.FindCollectionByNameOrId("users")
@@ -28,6 +32,8 @@ func setCollectionAuthSettings(app core.App) error {
 	disablePasswordAuth, _ := utils.GetEnv("DISABLE_PASSWORD_AUTH")
 	usersCollection.PasswordAuth.Enabled = disablePasswordAuth != "true"
 	usersCollection.PasswordAuth.IdentityFields = []string{"email"}
+	// keep users logged in for as long as PocketBase allows
+	usersCollection.AuthToken.Duration = maxAuthTokenDurationSeconds
 	// allow oauth user creation if USER_CREATION is set
 	if userCreation, _ := utils.GetEnv("USER_CREATION"); userCreation == "true" {
 		cr := "@request.context = 'oauth2'"
